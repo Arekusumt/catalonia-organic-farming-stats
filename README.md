@@ -2,7 +2,7 @@
 
 A university statistics project: a full **descriptive and inferential** analysis, written in base R, of how organic-farming land is distributed across Catalonia, using real open data from **[Idescat](https://www.idescat.cat/indicadors/?id=aec&n=15958&lang=en)** (the Statistical Institute of Catalonia), 2020.
 
-No external packages — everything runs on base R.
+No external packages — everything runs on base R. Charts are provided in **English, Spanish and the original Catalan** (`figures/en`, `figures/es`, `figures/ca`).
 
 ---
 
@@ -45,17 +45,19 @@ The three variables (surface in **hectares**, 2020):
 
 ## Charts
 
+*(English shown below; the same charts in Spanish are in `figures/es`, and the original Catalan in `figures/ca`.)*
+
 Mean surface by land type — permanent pastures lead:
 
-![Mean surface by land type](mitjanes.png)
+![Mean surface by land type](figures/en/means.png)
 
 Box plots — the extreme spread and the outliers driving the skew:
 
-![Box plots of the three land types](quartils.png)
+![Box plots of the three land types](figures/en/boxplots.png)
 
 Coefficient of variation — dispersion is above 2 for all three:
 
-![Coefficient of variation](coeficients.png)
+![Coefficient of variation](figures/en/cv.png)
 
 ## Notes & scope
 
@@ -67,19 +69,21 @@ Coefficient of variation — dispersion is above 2 for all three:
 Requires R (developed on 4.6.0), base packages only.
 
 ```bash
-Rscript analysis.R
+Rscript analysis.R            # the analysis + Catalan charts (writes PNGs to the working dir)
+Rscript figures_translated.R  # redraws the charts with English/Spanish labels into figures/
 ```
 
-It reads `dadesidescat.csv` and writes the chart PNGs into the working directory.
+`analysis.R` reads `dadesidescat.csv` and writes its charts (Catalan labels) to the working directory; the committed originals are kept in `figures/ca`. `figures_translated.R` is a presentation helper that redraws the same charts with English and Spanish labels into `figures/en` and `figures/es`.
 
 ## Contents
 
 | File | What it is |
 |---|---|
-| `analysis.R` | The full analysis (base R). |
+| `analysis.R` | The full analysis (base R) — original coursework, comments in Catalan. |
+| `figures_translated.R` | Presentation helper: the same charts with English/Spanish labels. |
 | `dadesidescat.csv` | Raw Idescat data, 2020. |
 | `report-ca.pdf` | The original written report (in Catalan). |
-| `*.png` | Generated charts. |
+| `figures/` | Charts by language: `en`, `es`, `ca`. |
 
 ---
 
@@ -92,9 +96,17 @@ Proyecto universitario de estadística: análisis **descriptivo e inferencial** 
 2. Los pastos permanentes tienen significativamente más superficie ecológica que los cultivos leñosos (t-test pareado de una cola: diferencia media ≈ 5.152 ha, p = 0,012).
 3. IC del 95% para la media de pastos: [2.525, 12.881] ha.
 
+**Gráficos** (en español, en `figures/es`):
+
+![Superficie media por tipo de suelo](figures/es/means.png)
+
+![Distribución por tipo de suelo](figures/es/boxplots.png)
+
+![Coeficiente de variación](figures/es/cv.png)
+
 **Alcance:** el objetivo era aplicar toda la caja de herramientas de estadística descriptiva e inferencial a datos reales. Las 55 filas son las unidades territoriales tal como las publica Idescat: 42 comarcas + 13 agregados (àmbits, provincias y el total de Catalunya). Como los agregados son sumas de las comarcas, las observaciones no son del todo independientes (de ahí los outliers); un siguiente paso natural sería restringir el análisis a las 42 comarcas.
 
-**Ejecutar:** `Rscript analysis.R` (R base, sin paquetes externos).
+**Ejecutar:** `Rscript analysis.R` (análisis + gráficos en catalán) y `Rscript figures_translated.R` (gráficos en inglés y español). R base, sin paquetes externos.
 
 ---
 
