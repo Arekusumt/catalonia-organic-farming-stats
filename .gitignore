@@ -1,0 +1,12 @@
+# R session data
+.RData
+.Rhistory
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
